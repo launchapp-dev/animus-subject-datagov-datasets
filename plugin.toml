@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-datagov-datasets"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Data.gov catalog datasets subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-datagov-datasets"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "datagov.dataset/list",
+  "datagov.dataset/get",
+  "datagov.dataset/schema",
+  "health/check",
+]
+subject_kinds = ["datagov.dataset"]
+
+[[env]]
+key = "DATAGOV_QUERY"
+description = "Optional Data.gov catalog search query. Defaults to climate."
+required = false
+
+[[env]]
+key = "DATAGOV_ORG_SLUG"
+description = "Optional Data.gov organization slug filter. Defaults to nasa."
+required = false
+
+[[env]]
+key = "DATAGOV_API_URL"
+description = "Optional Data.gov Catalog API base URL. Defaults to https://catalog.data.gov."
+required = false
+
+[[env]]
+key = "DATAGOV_LOCAL_QUERY"
+description = "Optional local text query applied to datasets after fetch."
+required = false
+
+[[env]]
+key = "DATAGOV_LIMIT"
+description = "Optional maximum dataset count from 1 to 100. Defaults to 25."
+required = false
